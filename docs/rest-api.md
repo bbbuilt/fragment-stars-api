@@ -91,7 +91,7 @@ Cookies must be a Base64-encoded JSON object or cookie array. `fragment_local_st
 }
 ```
 
-`max_cost` is optional and only valid for KYC Stars. Send a positive decimal string: TON supports up to 9 fractional digits; USDT on TON supports up to 6. The actual Fragment amount is paid, not the full limit. Network costs are separate. When omitted, the original quote stays the limit.
+`max_cost` is optional and only valid for KYC Stars. Send a positive decimal string: TON supports up to 9 fractional digits; USDT on TON supports up to 6. When omitted, the ceiling is the price fetched from Fragment during processing, with no upward tolerance in production. An explicit `max_cost` replaces this ceiling. The actual Fragment amount is paid, not the full limit. Network costs are separate.
 
 If checkout exceeds the limit, the API does not sign that payment and the queue reports `FRAGMENT_PRICE_CHANGED`. Read the existing request and get a fresh quote before starting a new one. In the legacy two-step TON flow, set the limit on `POST /api/v1/stars/pay`, not on `/stars/create`. Use only an API deployment that supports this field.
 

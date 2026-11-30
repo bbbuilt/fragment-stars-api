@@ -66,7 +66,7 @@ with FragmentAPIClient() as client:
 
 Это **no-KYC**: cookies не переданы. Для KYC добавьте `cookies=os.environ["FRAGMENT_COOKIES"]`. Для оплаты Stars в USDT сети TON передайте `payment_method="usdt_ton"`; оставьте TON на газ и подлежащую сбору комиссию API.
 
-Для KYC Stars можно передать `max_cost="2.96"` вместе с `cookies`. Это предел цены в валюте оплаты, без сетевых расходов. Без поля пределом остаётся исходная цена. [Подробности и REST-пример](https://github.com/bbbuilt/fragment-stars-api/blob/main/docs/rest-api.md#buy-stars-with-kyc).
+Для KYC Stars `max_cost` необязателен. Без него лимитом служит цена, полученная у Fragment при обработке запроса. Свой лимит можно передать строкой, например `max_cost="2.96"`, в валюте оплаты. Сетевые расходы отдельно. Допуск 1% по умолчанию пока не включён. [Подробности и REST-пример](docs/rest-api.md#buy-stars-with-kyc).
 
 Опрашивайте `client.get_status(request_id)` до финального состояния. `queued` и `processing` не подтверждают выдачу. При `wait=True` (по умолчанию) SDK опрашивает очередь сам. При таймауте или неопределённом платеже сверяйте существующий запрос, не создавайте новую покупку автоматически. [Python: интеграция и восстановление](https://github.com/bbbuilt/fragment-stars-api/blob/main/docs/python.md).
 

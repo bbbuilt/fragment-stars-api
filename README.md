@@ -66,7 +66,7 @@ with FragmentAPIClient() as client:
 
 This is **no-KYC** because cookies are omitted. For KYC, add `cookies=os.environ["FRAGMENT_COOKIES"]`. For Stars paid in USDT on TON, pass `payment_method="usdt_ton"`; keep TON for gas and any due API commission.
 
-For KYC Stars, optionally pass `max_cost="2.96"` alongside `cookies`. It caps the checkout price in the selected currency, excluding network costs. Omit it to keep the original quote as the limit. [REST and limit details](https://github.com/bbbuilt/fragment-stars-api/blob/main/docs/rest-api.md#buy-stars-with-kyc).
+For KYC Stars, `max_cost` is optional. If omitted, the API uses the price fetched from Fragment during processing as the ceiling. To set your own ceiling, pass a decimal string such as `max_cost="2.96"` in the payment currency; network costs are separate. The planned 1% default tolerance is not active yet. [REST and limit details](docs/rest-api.md#buy-stars-with-kyc).
 
 Poll `client.get_status(request_id)` until a final state. `queued` and `processing` are not delivery confirmation. With `wait=True` (the default), the SDK polls for you. On a timeout or uncertain payment, reconcile the existing request instead of sending another purchase. [Python integration and recovery](https://github.com/bbbuilt/fragment-stars-api/blob/main/docs/python.md).
 
